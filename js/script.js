@@ -85,20 +85,14 @@ document.addEventListener("DOMContentLoaded", () => {
     if (link.dataset.page === path) link.classList.add("active");
   });
 
-  // Basic contact form handling (no backend wired up yet)
+  // Contact form posts to FormSubmit.co (see contact.html) — just disable the
+  // button on submit so it can't be double-clicked while the POST is in flight.
   const contactForm = document.querySelector(".contact-form form");
   if (contactForm) {
-    contactForm.addEventListener("submit", (e) => {
-      e.preventDefault();
+    contactForm.addEventListener("submit", () => {
       const btn = contactForm.querySelector("button[type=submit]");
-      const original = btn.textContent;
-      btn.textContent = "Message Sent ✓";
       btn.disabled = true;
-      contactForm.reset();
-      setTimeout(() => {
-        btn.textContent = original;
-        btn.disabled = false;
-      }, 3000);
+      btn.textContent = "Sending…";
     });
   }
 });

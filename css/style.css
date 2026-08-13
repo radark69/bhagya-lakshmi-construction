@@ -12,6 +12,7 @@
   --gold-400: #ddb85f;
   --gold-500: #c9a227;
   --gold-600: #a6821c;
+  --gold-700: #8a6a17; /* WCAG AA-safe gold for small text on light backgrounds (4.5:1+) */
   --off-white: #f8f6f1;
   --paper: #fbfaf7;
   --ink: #14202f;
@@ -84,7 +85,7 @@ section {
   font-size: 0.78rem;
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: var(--gold-600);
+  color: var(--gold-700);
   font-weight: 600;
   margin-bottom: 18px;
 }
@@ -298,14 +299,10 @@ section {
 .brand-mark {
   width: 46px;
   height: 46px;
-  border-radius: 8px;
-  background: #fff;
-  padding: 6px;
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  box-shadow: 0 2px 10px -4px rgba(20, 32, 47, 0.35);
 }
 
 .brand-mark img {
@@ -751,7 +748,7 @@ section {
   font-size: 0.65rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--gold-600);
+  color: var(--gold-700);
 }
 
 .partner-logo-chip {
@@ -1084,29 +1081,6 @@ footer {
   font-size: 0.8rem;
 }
 
-.socials {
-  display: flex;
-  gap: 14px;
-}
-
-.socials a {
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  border: 1px solid var(--line);
-  color: var(--ink);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: background 0.3s var(--ease), border-color 0.3s var(--ease), color 0.3s var(--ease);
-}
-
-.socials a:hover {
-  background: var(--gold-500);
-  border-color: var(--gold-500);
-  color: var(--navy-950);
-}
-
 /* ---------- Contact page ---------- */
 .contact-grid {
   display: grid;
@@ -1157,7 +1131,7 @@ footer {
   font-size: 0.65rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--gold-600);
+  color: var(--gold-700);
   margin-bottom: 4px;
 }
 
@@ -1460,4 +1434,17 @@ footer {
   .brand-text strong { font-size: 0.8rem; }
   .brand-mark { width: 36px; height: 36px; font-size: 0.9rem; }
   .nav-cta .btn-outline { padding: 10px 16px; font-size: 0.8rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
 }

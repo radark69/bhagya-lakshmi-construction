@@ -1,0 +1,14 @@
+# Security headers for static hosting.
+# Native format for Netlify. If hosting elsewhere (Vercel/GitHub Pages/Apache/nginx),
+# port these same header values into that platform's config format instead —
+# this specific file is only read by Netlify.
+# After first deploy: open the browser console on each page and confirm nothing
+# is blocked (the JSON-LD blocks and Google Maps embed are the things most likely
+# to need a CSP tweak if your host's actual response differs from this file).
+/*
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Content-Security-Policy: default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; frame-src https://www.google.com; script-src 'self'; form-action 'self' https://formsubmit.co
+  Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
+  Permissions-Policy: geolocation=(), camera=(), microphone=()
