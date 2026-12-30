@@ -1086,6 +1086,8 @@ footer {
     gap: 8px 20px;
   }
 
+  .row > .row-title,
+  .row > div,
   .row-desc {
     grid-column: 2;
   }
